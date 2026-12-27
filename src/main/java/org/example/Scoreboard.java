@@ -49,6 +49,16 @@ public final class Scoreboard {
                 .toList();
     }
 
+    public synchronized Match getMatch(String homeTeam, String awayTeam) {
+        String home = normalizeTeamName(homeTeam);
+        String away = normalizeTeamName(awayTeam);
+        return matches.values().stream()
+                .filter(match -> match.homeTeam.equals(home) && match.awayTeam.equals(away))
+                .findFirst()
+                .map(MatchState::snapshot)
+                .orElseThrow(() -> new ScoreboardException("No active match found for those teams"));
+    }
+
     private MatchState activeMatch(UUID matchId) {
         if (matchId == null) {
             throw new ScoreboardException("Match ID cannot be null");

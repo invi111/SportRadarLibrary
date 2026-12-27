@@ -50,7 +50,25 @@ class ScoreboardTest {
     }
 
     @Test
-    void finishingRemovesMatchFromActiveResultsAndLookup() {
+    void looksUpActiveMatchByExactHomeAwayOrder() {
+        Scoreboard scoreboard = new Scoreboard();
+        UUID id = scoreboard.startMatch(" Home ", " Away ");
+        scoreboard.updateScore(id, 2, 1);
+
+        Match match = scoreboard.getMatch("Home", "Away");
+        assertEquals(id, match.getId());
+        assertEquals(2, match.getHomeScore());
+        assertEquals(1, match.getAwayScore());
+        assertThrows(ScoreboardException.class, () -> scoreboard.getMatch("Away", "Home"));
+        assertThrows(ScoreboardException.class, () -> scoreboard.getMatch("home", "Away"));
+        assertThrows(ScoreboardException.class, () -> scoreboard.getMatch(null, "Away"));
+
+        scoreboard.finishMatch(id);
+        assertThrows(ScoreboardException.class, () -> scoreboard.getMatch("Home", "Away"));
+    }
+
+    @Test
+    void finishingRemovesMatchFromActiveSummary() {
         Scoreboard scoreboard = new Scoreboard();
         UUID id = scoreboard.startMatch("Home", "Away");
         scoreboard.finishMatch(id);
@@ -64,12 +82,15 @@ class ScoreboardTest {
     void rejectsInvalidNamesScoresAndMatchIds() {
         Scoreboard scoreboard = new Scoreboard();
 
+        assertThrows(ScoreboardException.class, () -> scoreboard.startMatch(null, "Away"));
         assertThrows(ScoreboardException.class, () -> scoreboard.startMatch(" ", "Away"));
         assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("Same", "Same"));
         UUID active = scoreboard.startMatch("Home", "Away");
         assertThrows(ScoreboardException.class, () -> scoreboard.startMatch("Away", "Other"));
         assertThrows(ScoreboardException.class, () -> scoreboard.updateScore(active, -1, 0));
+        assertThrows(ScoreboardException.class, () -> scoreboard.updateScore(null, 0, 0));
         assertThrows(ScoreboardException.class, () -> scoreboard.updateScore(UUID.randomUUID(), 1, 0));
+        assertThrows(ScoreboardException.class, () -> scoreboard.finishMatch(null));
         assertThrows(ScoreboardException.class, () -> scoreboard.finishMatch(UUID.randomUUID()));
     }
 

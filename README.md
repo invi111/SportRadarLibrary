@@ -21,6 +21,7 @@ scoreboard.finishMatch(matchId);
 - `updateScore(matchId, homeScore, awayScore)` replaces both score totals.
 - `finishMatch(matchId)` removes the match from the active scoreboard.
 - `getSummary()` returns active matches ordered by total score descending, then most recently started first.
+- `getMatch(homeTeam, awayTeam)` returns an active match by exact home and away order.
 
 Invalid inputs and unknown or finished matches throw `ScoreboardException`, a subtype of `IllegalArgumentException`.
 
@@ -31,6 +32,7 @@ Invalid inputs and unknown or finished matches throw `ScoreboardException`, a su
 - Finished matches are removed; this library does not retain match history.
 - Each public operation is synchronized so concurrent callers cannot observe partial updates. Summary and lookup results are immutable snapshots.
 - Start sequence, rather than wall-clock time, breaks total-score ties. It gives deterministic ordering even when matches start close together.
+- `getMatch` complements UUID-based updates with a direct active-match lookup by team names.
 
 ## Build and tests
 
