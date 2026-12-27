@@ -33,6 +33,7 @@ Invalid inputs and unknown or finished matches throw `ScoreboardException`, a su
 - Each public operation is synchronized so concurrent callers cannot observe partial updates. Summary and lookup results are immutable snapshots.
 - Start sequence, rather than wall-clock time, breaks total-score ties. It gives deterministic ordering even when matches start close together.
 - `getMatch` complements UUID-based updates with a direct active-match lookup by team names.
+- No abstraction layers introduced due to simplicity, introduction of those would have been an overkill.
 
 ## Build and tests
 

@@ -11,8 +11,8 @@ public final class Scoreboard {
     private long nextStartOrder;
 
     public synchronized UUID startMatch(String homeTeam, String awayTeam) {
-        String home = normalizeTeamName(homeTeam);
-        String away = normalizeTeamName(awayTeam);
+        var home = normalizeTeamName(homeTeam);
+        var away = normalizeTeamName(awayTeam);
         if (home.equals(away)) {
             throw new ScoreboardException("A team cannot play itself");
         }
@@ -31,7 +31,7 @@ public final class Scoreboard {
         if (homeScore < 0 || awayScore < 0) {
             throw new ScoreboardException("Scores cannot be negative");
         }
-        MatchState match = activeMatch(matchId);
+        var match = activeMatch(matchId);
         match.updateScore(homeScore, awayScore);
     }
 
@@ -49,8 +49,8 @@ public final class Scoreboard {
     }
 
     public synchronized Match getMatch(String homeTeam, String awayTeam) {
-        String home = normalizeTeamName(homeTeam);
-        String away = normalizeTeamName(awayTeam);
+        var home = normalizeTeamName(homeTeam);
+        var away = normalizeTeamName(awayTeam);
         return matches.values().stream()
                 .filter(match -> match.getHomeTeam().equals(home) && match.getAwayTeam().equals(away))
                 .findFirst()
@@ -62,7 +62,7 @@ public final class Scoreboard {
         if (matchId == null) {
             throw new ScoreboardException("Match ID cannot be null");
         }
-        MatchState match = matches.get(matchId);
+        var match = matches.get(matchId);
         if (match == null) {
             throw new ScoreboardException("No active match found for ID " + matchId);
         }
@@ -73,7 +73,7 @@ public final class Scoreboard {
         if (teamName == null) {
             throw new ScoreboardException("Team name cannot be null");
         }
-        String normalized = teamName.trim();
+        var normalized = teamName.trim();
         if (normalized.isEmpty()) {
             throw new ScoreboardException("Team name cannot be blank");
         }

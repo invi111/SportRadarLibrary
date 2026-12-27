@@ -29,7 +29,7 @@ class ScoreboardTest {
 
         assertEquals(
                 List.of("Uruguay", "Spain", "Mexico", "Argentina", "Germany"),
-                scoreboard.getSummary().stream().map(Match::getHomeTeam).toList());
+                scoreboard.getSummary().stream().map(Match::homeTeam).toList());
     }
 
     @Test
@@ -38,15 +38,15 @@ class ScoreboardTest {
         UUID id = scoreboard.startMatch("Home", "Away");
 
         Match started = scoreboard.getSummary().get(0);
-        assertEquals(0, started.getHomeScore());
-        assertEquals(0, started.getAwayScore());
+        assertEquals(0, started.homeScore());
+        assertEquals(0, started.awayScore());
 
         scoreboard.updateScore(id, 4, 3);
         scoreboard.updateScore(id, 2, 1);
 
         Match match = scoreboard.getSummary().get(0);
-        assertEquals(2, match.getHomeScore());
-        assertEquals(1, match.getAwayScore());
+        assertEquals(2, match.homeScore());
+        assertEquals(1, match.awayScore());
     }
 
     @Test
@@ -56,9 +56,9 @@ class ScoreboardTest {
         scoreboard.updateScore(id, 2, 1);
 
         Match match = scoreboard.getMatch("Home", "Away");
-        assertEquals(id, match.getId());
-        assertEquals(2, match.getHomeScore());
-        assertEquals(1, match.getAwayScore());
+        assertEquals(id, match.id());
+        assertEquals(2, match.homeScore());
+        assertEquals(1, match.awayScore());
         assertThrows(ScoreboardException.class, () -> scoreboard.getMatch("Away", "Home"));
         assertThrows(ScoreboardException.class, () -> scoreboard.getMatch("home", "Away"));
         assertThrows(ScoreboardException.class, () -> scoreboard.getMatch(null, "Away"));
@@ -113,13 +113,13 @@ class ScoreboardTest {
             for (int matchNumber = 0; matchNumber < matchCount; matchNumber++) {
                 String homeTeam = "Home " + matchNumber;
                 Match match = scoreboard.getSummary().stream()
-                        .filter(active -> active.getHomeTeam().equals(homeTeam))
+                        .filter(active -> active.homeTeam().equals(homeTeam))
                         .findFirst()
                         .orElseThrow();
-                assertEquals(homeTeam, match.getHomeTeam());
-                assertEquals(matchNumber, match.getHomeScore());
-                assertEquals(matchNumber + 1, match.getAwayScore());
-                assertEquals(results.get(matchNumber).get(), match.getId());
+                assertEquals(homeTeam, match.homeTeam());
+                assertEquals(matchNumber, match.homeScore());
+                assertEquals(matchNumber + 1, match.awayScore());
+                assertEquals(results.get(matchNumber).get(), match.id());
             }
         }
 

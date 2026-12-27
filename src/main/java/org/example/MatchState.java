@@ -2,7 +2,7 @@ package org.example;
 
 import java.util.UUID;
 
-final class MatchState {
+public final class MatchState {
     private final UUID id;
     private final String homeTeam;
     private final String awayTeam;
@@ -10,39 +10,43 @@ final class MatchState {
     private int homeScore;
     private int awayScore;
 
-    MatchState(UUID id, String homeTeam, String awayTeam, long startOrder) {
+    public MatchState(UUID id, String homeTeam, String awayTeam, long startOrder) {
         this.id = id;
         this.homeTeam = homeTeam;
         this.awayTeam = awayTeam;
         this.startOrder = startOrder;
     }
 
-    String getHomeTeam() {
+    public UUID getId() {
+        return id;
+    }
+
+    public String getHomeTeam() {
         return homeTeam;
     }
 
-    String getAwayTeam() {
+    public String getAwayTeam() {
         return awayTeam;
     }
 
-    void updateScore(int homeScore, int awayScore) {
+    public long getStartOrder() {
+        return startOrder;
+    }
+
+    public void updateScore(int homeScore, int awayScore) {
         this.homeScore = homeScore;
         this.awayScore = awayScore;
     }
 
-    boolean hasTeam(String team) {
+    public boolean hasTeam(String team) {
         return homeTeam.equals(team) || awayTeam.equals(team);
     }
 
-    long getTotalScore() {
+    public long getTotalScore() {
         return (long) homeScore + awayScore;
     }
 
-    long getStartOrder() {
-        return startOrder;
-    }
-
-    Match snapshot() {
+    public Match snapshot() {
         return new Match(id, homeTeam, awayTeam, homeScore, awayScore);
     }
 }
