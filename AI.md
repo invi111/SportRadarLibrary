@@ -12,6 +12,8 @@ AI assistance was used for requirement analysis, design choices, implementation,
 6. User asked to implement the plan.
 7. User requested extracting `MatchState` from `Scoreboard` into its own package-private class file.
 8. User requested documenting the session's skills, plugins, agents, and hooks, then committing and pushing the work.
+9. User requested broader happy-path, failure, and scenario coverage, including tests for public `MatchState` behavior.
+10. The main session expanded the JUnit suite and added a dedicated `MatchStateTest` class.
 
 ## Skills, plugins, agents, and hooks
 
