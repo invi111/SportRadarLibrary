@@ -32,8 +32,7 @@ public final class Scoreboard {
             throw new ScoreboardException("Scores cannot be negative");
         }
         MatchState match = activeMatch(matchId);
-        match.homeScore = homeScore;
-        match.awayScore = awayScore;
+        match.updateScore(homeScore, awayScore);
     }
 
     public synchronized void finishMatch(UUID matchId) {
@@ -53,7 +52,7 @@ public final class Scoreboard {
         String home = normalizeTeamName(homeTeam);
         String away = normalizeTeamName(awayTeam);
         return matches.values().stream()
-                .filter(match -> match.homeTeam.equals(home) && match.awayTeam.equals(away))
+                .filter(match -> match.getHomeTeam().equals(home) && match.getAwayTeam().equals(away))
                 .findFirst()
                 .map(MatchState::snapshot)
                 .orElseThrow(() -> new ScoreboardException("No active match found for those teams"));
@@ -79,37 +78,5 @@ public final class Scoreboard {
             throw new ScoreboardException("Team name cannot be blank");
         }
         return normalized;
-    }
-
-    private static final class MatchState {
-        private final UUID id;
-        private final String homeTeam;
-        private final String awayTeam;
-        private final long startOrder;
-        private int homeScore;
-        private int awayScore;
-
-        private MatchState(UUID id, String homeTeam, String awayTeam, long startOrder) {
-            this.id = id;
-            this.homeTeam = homeTeam;
-            this.awayTeam = awayTeam;
-            this.startOrder = startOrder;
-        }
-
-        private boolean hasTeam(String team) {
-            return homeTeam.equals(team) || awayTeam.equals(team);
-        }
-
-        private long getTotalScore() {
-            return (long) homeScore + awayScore;
-        }
-
-        private long getStartOrder() {
-            return startOrder;
-        }
-
-        private Match snapshot() {
-            return new Match(id, homeTeam, awayTeam, homeScore, awayScore);
-        }
     }
 }
